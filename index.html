@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ARLNXDS_ | Link</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+
+        /* =====================================================
+           VARIABLES
+        ===================================================== */
+
+        :root {
+            --black: #000;
+            --dark: #0b0b0b;
+            --dark-2: #111;
+
+            --white: #fff;
+            --gray: #aaa;
+            --gray-dark: #666;
+
+            --card: rgba(255, 255, 255, 0.055);
+            --card-hover: rgba(255, 255, 255, 0.11);
+
+            --border: rgba(255, 255, 255, 0.18);
+            --border-hover: rgba(255, 255, 255, 0.45);
+        }
+
+
+        /* =====================================================
+           BODY
+        ===================================================== */
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background: #000;
+
+            color: var(--white);
+
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================================
+           BACKGROUND
+        ===================================================== */
+
+        #background-effects {
+            position: fixed;
+
+            inset: 0;
+
+            overflow: hidden;
+
+            z-index: -1;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #101010 0%,
+                    #000 70%
+                );
+        }
+
+        .particle {
+            position: absolute;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, 0.55);
+
+            box-shadow:
+                0 0 10px
+                rgba(255, 255, 255, 0.4);
+
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.12);
+
+            border-radius: 15px;
+
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+        ===================================================== */
+
+        .container {
+            width: 100%;
+
+            max-width: 680px;
+
+            margin: auto;
+
+            padding:
+                50px 20px;
+        }
+
+
+        /* =====================================================
+           PROFILE
+        ===================================================== */
+
+        .profile {
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border: 3px solid var(--white);
+
+            padding: 3px;
+
+            margin-bottom: 15px;
+
+            box-shadow:
+                0 0 25px
+                rgba(255, 255, 255, 0.15);
+        }
+
+        .profile h1 {
+            font-size: 28px;
+
+            margin-bottom: 5px;
+        }
+
+        .verified {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 18px;
+            height: 18px;
+
+            margin-left: 5px;
+
+            border-radius: 50%;
+
+            background: var(--white);
+
+            color: var(--black);
+
+            font-size: 11px;
+        }
+
+        .username {
+            color: var(--gray);
+
+            font-size: 14px;
+
+            margin-bottom: 12px;
+        }
+
+        .bio {
+            max-width: 500px;
+
+            margin: auto;
+
+            color: #b5b5b5;
+
+            line-height: 1.6;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           SOCIAL
+        ===================================================== */
+
+        .socials {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            margin-top: 20px;
+        }
+
+        .social {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            color: var(--white);
+
+            text-decoration: none;
+
+            border:
+                1px solid
+                var(--border);
+
+            background: var(--card);
+
+            border-radius: 50%;
+
+            transition: 0.3s;
+        }
+
+        .social:hover {
+            background: var(--white);
+
+            color: var(--black);
+
+            transform:
+                translateY(-4px);
+
+            box-shadow:
+                0 8px 20px
+                rgba(255, 255, 255, 0.15);
+        }
+
+
+        /* =====================================================
+           LINKS
+        ===================================================== */
+
+        .links {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 14px;
+
+            margin-top: 35px;
+        }
+
+        .link-card {
+            position: relative;
+
+            width: 100%;
+
+            min-height: 65px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding:
+                15px 55px;
+
+            color: var(--white);
+
+            text-decoration: none;
+
+            background:
+                var(--card);
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 12px;
+
+            backdrop-filter: blur(10px);
+
+            transition:
+                transform 0.3s,
+                background 0.3s,
+                border-color 0.3s,
+                box-shadow 0.3s;
+        }
+
+        .link-card:hover {
+            transform:
+                translateY(-4px);
+
+            background:
+                var(--card-hover);
+
+            border-color:
+                var(--border-hover);
+
+            box-shadow:
+                0 12px 30px
+                rgba(255, 255, 255, 0.08);
+        }
+
+        .link-icon {
+            position: absolute;
+
+            left: 20px;
+
+            width: 25px;
+
+            text-align: center;
+
+            font-size: 20px;
+        }
+
+        .link-text {
+            font-size: 15px;
+
+            font-weight: 600;
+        }
+
+        .link-arrow {
+            position: absolute;
+
+            right: 20px;
+
+            color: #777;
+
+            transition: 0.3s;
+        }
+
+        .link-card:hover .link-arrow {
+            right: 16px;
+
+            color: var(--white);
+        }
+
+
+        /* =====================================================
+           SECTION
+        ===================================================== */
+
+        .section {
+            margin-top: 45px;
+        }
+
+        .section-title {
+            text-align: center;
+
+            font-size: 13px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 3px;
+
+            color: #888;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* =====================================================
+           PROJECT
+        ===================================================== */
+
+        .project-card {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 12px;
+
+            margin-bottom: 12px;
+
+            background:
+                rgba(255, 255, 255, 0.045);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.15);
+
+            border-radius: 12px;
+
+            text-decoration: none;
+
+            color: var(--white);
+
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform:
+                translateY(-4px);
+
+            background:
+                rgba(255, 255, 255, 0.09);
+
+            border-color:
+                rgba(255, 255, 255, 0.4);
+        }
+
+        .project-image {
+            width: 60px;
+            height: 60px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #191919,
+                    #050505
+                );
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.15);
+
+            font-size: 22px;
+        }
+
+        .project-info {
+            flex: 1;
+        }
+
+        .project-info h3 {
+            font-size: 15px;
+
+            margin-bottom: 4px;
+        }
+
+        .project-info p {
+            font-size: 12px;
+
+            color: #999;
+        }
+
+
+        /* =====================================================
+           SNAKE GAME
+        ===================================================== */
+
+        .game-wrapper {
+            padding: 20px;
+
+            background:
+                rgba(255, 255, 255, 0.045);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.18);
+
+            border-radius: 15px;
+
+            backdrop-filter: blur(10px);
+
+            box-shadow:
+                0 15px 40px
+                rgba(0, 0, 0, 0.4);
+        }
+
+        .game-header {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 15px;
+        }
+
+        .game-title {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            font-size: 16px;
+        }
+
+        .game-title i {
+            color: #fff;
+        }
+
+        .score-box {
+            color: #aaa;
+
+            font-size: 13px;
+        }
+
+        .score-box span {
+            color: #fff;
+
+            font-weight: 700;
+        }
+
+        #snakeCanvas {
+            display: block;
+
+            width: 100%;
+
+            max-width: 420px;
+
+            aspect-ratio: 1 / 1;
+
+            margin: auto;
+
+            background: #050505;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.2);
+
+            border-radius: 10px;
+        }
+
+        .game-message {
+            text-align: center;
+
+            color: #aaa;
+
+            font-size: 13px;
+
+            min-height: 20px;
+
+            margin-top: 12px;
+        }
+
+        .game-buttons {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            margin-top: 15px;
+        }
+
+        .game-btn {
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.2);
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            color: #fff;
+
+            padding:
+                9px 16px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .game-btn:hover {
+            background: #fff;
+
+            color: #000;
+        }
+
+
+        /* =====================================================
+           MOBILE GAME CONTROLS
+        ===================================================== */
+
+        .game-controls {
+            width: 180px;
+
+            margin:
+                20px auto 0;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 7px;
+        }
+
+        .control-btn {
+            width: 55px;
+            height: 45px;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.2);
+
+            background:
+                rgba(255, 255, 255, 0.06);
+
+            color: #fff;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            transition: 0.2s;
+
+            touch-action: manipulation;
+        }
+
+        .control-btn:hover,
+        .control-btn:active {
+            background: #fff;
+
+            color: #000;
+        }
+
+        .control-up {
+            grid-column: 2;
+        }
+
+        .control-left {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .control-down {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .control-right {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+
+        /* =====================================================
+           SHARE BUTTON
+        ===================================================== */
+
+        .share-btn {
+            position: fixed;
+
+            top: 20px;
+            right: 20px;
+
+            width: 42px;
+            height: 42px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.2);
+
+            background:
+                rgba(0, 0, 0, 0.6);
+
+            color: var(--white);
+
+            cursor: pointer;
+
+            backdrop-filter: blur(10px);
+
+            transition: 0.3s;
+
+            z-index: 10;
+        }
+
+        .share-btn:hover {
+            background: var(--white);
+
+            color: var(--black);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            text-align: center;
+
+            margin-top: 45px;
+
+            color: var(--gray-dark);
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 500px) {
+
+            .container {
+                padding:
+                    40px 15px;
+            }
+
+            .profile-image {
+                width: 105px;
+                height: 105px;
+            }
+
+            .profile h1 {
+                font-size: 24px;
+            }
+
+            .link-card {
+                min-height: 60px;
+            }
+
+            .project-image {
+                width: 52px;
+                height: 52px;
+            }
+
+            .game-wrapper {
+                padding: 15px;
+            }
+
+        }
+
+    
+#background-effects{background:none}
+.shape{display:none}
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#111}
+.scene{position:absolute;inset:-3%;background:url(asset/assassin.jpg) center top/cover}
+.figure{transform-origin:50% 100%;-webkit-mask-image:radial-gradient(ellipse 34% 48% at 50% 62%,#000 55%,transparent);mask-image:radial-gradient(ellipse 34% 48% at 50% 62%,#000 55%,transparent);animation:napas 6s ease-in-out infinite}
+@keyframes napas{50%{transform:translateY(-10px) scale(1.04) skewX(-1.2deg)}}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,5,8,.35),rgba(5,5,8,.85) 75%)}
+.fog{position:absolute;inset:0 -100% 0 0;z-index:1;background:radial-gradient(ellipse 20% 12% at 25% 75%,rgba(200,200,210,.16),transparent),radial-gradient(ellipse 25% 10% at 70% 55%,rgba(200,200,210,.12),transparent);animation:kabut 16s ease-in-out infinite alternate}
+@keyframes kabut{to{transform:translateX(-45%)}}
+.ring{position:relative;width:148px;height:148px;margin:0 auto 18px;display:grid;place-items:center;isolation:isolate}
+.ring::before,.ring::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:conic-gradient(#b3122b,transparent 20%,#e8e8ee 27%,transparent 30%,transparent 50%,#b3122b,transparent 70%,#e8e8ee 77%,transparent 80%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 0);animation:putar 3s linear infinite}
+.ring::after{inset:-12px;background:repeating-conic-gradient(#d4d4dc 0 3deg,transparent 3deg 45deg);animation:putar 9s linear infinite reverse}
+@keyframes putar{to{transform:rotate(360deg)}}
+.ring .profile-image{width:124px;height:124px;margin:0;padding:0;border:2px solid #111}
+.link-card,.game-wrapper{background:rgba(8,8,12,.65);border-color:rgba(255,255,255,.2);border-radius:4px}
+.link-card{border-left:3px solid #b3122b}
+.link-card:hover{background:rgba(60,8,18,.75);border-color:#e03650}
+.link-icon,.verified{color:#e8566c}.verified{background:#b3122b;color:#fff}
+#snakeCanvas{touch-action:none}
+@media (prefers-reduced-motion:reduce){.figure,.fog,.ring::before,.ring::after{animation:none}}
+
+.links{position:relative}
+.giant{position:absolute;top:18%;width:min(68%,420px);pointer-events:none;z-index:3;filter:drop-shadow(0 8px 12px #000);animation:hantam 5s infinite}
+.giant svg{display:block;width:100%}
+.giant.l{left:-28%}.giant.r{right:-28%;top:48%;scale:-1 1}
+.nail{fill:#eee}
+.tongue{transform-origin:55px 195px;animation:julur 2.2s ease-in-out infinite}
+@keyframes julur{50%{transform:rotate(9deg) scale(1.08)}}
+@keyframes hantam{0%,100%{opacity:.35;transform:translateX(-18%) rotate(-8deg)}55%{opacity:1;transform:translateX(-4%) rotate(-14deg)}68%{opacity:1;transform:translateX(16%) rotate(8deg) scale(1.08)}82%{opacity:.9;transform:translateX(12%) rotate(4deg)}}
+
+.bg{background:radial-gradient(circle at 50% 18%,#3a3a3a,#0c0c0c 38%,#000 75%)}
+.scene,.bg::after{display:none}
+.bg::before,.bg::after{content:"";position:absolute;left:0;right:0;height:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H60L46 14 38 56 28 14 18 34Z' fill='%23bbb'/%3E%3C/svg%3E") repeat-x;opacity:.35;display:block;animation:gigit 4s ease-in-out infinite}
+.bg::before{top:0;--y:10px}.bg::after{bottom:0;top:auto;scale:1 -1;--y:10px}
+@keyframes gigit{50%{transform:translateY(var(--y))}}
+.ring{width:240px;height:240px;margin:0 auto 8px}
+.ring::before,.ring::after{display:none}
+.ring .profile-image{width:140px;height:140px;border:2px solid #ddd;box-shadow:0 0 30px rgba(255,255,255,.35)}
+.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 6px #000)}
+.grip{animation:cengkeram 3s ease-in-out infinite}
+@keyframes cengkeram{50%{transform:translate(9px,7px)}}
+.link-card{border-left-color:#eee;animation:guncang 5s infinite}
+.link-card:hover{background:rgba(45,45,45,.85);border-color:#fff}
+.link-icon{color:#fff}.verified{background:#eee;color:#000}
+.claw{position:absolute;top:-12px;width:84px;pointer-events:none;opacity:0;filter:drop-shadow(0 0 5px #000);animation:cakar 6s infinite var(--d);z-index:2}
+.claw svg{display:block;width:100%}
+.claw.l{left:-26px}.claw.r{right:-26px;scale:-1 1}
+.crack{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(62deg,transparent 30%,#fff 30.3%,transparent 30.8%),linear-gradient(112deg,transparent 68%,#fff 68.3%,transparent 68.8%);animation:retak 5s infinite}
+@keyframes cakar{0%,55%,100%{opacity:0;transform:translateX(-34px) scale(.6)}65%,85%{opacity:.95;transform:none}75%{opacity:1;transform:translateX(9px) rotate(9deg)}}
+@keyframes guncang{0%,70%,84%,100%{translate:0}73%,79%{translate:-5px 1px}76%,82%{translate:5px -1px}}
+@keyframes retak{0%,70%,90%,100%{opacity:0}74%,84%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.giant,.tongue,.crack,.link-card,.grip,.bg::before,.bg::after{animation:none}}
+.dn{display:grid;gap:8px}.dn div{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;align-items:center;text-align:center;padding:12px 14px;background:rgba(8,8,12,.75);border:1px solid rgba(255,255,255,.25);border-radius:4px;font-size:13px}.dn b{font-size:18px}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.tabs button{background:#0c0c10;color:#ddd;border:1px solid #555;border-radius:20px;padding:7px 14px;font-size:12px;cursor:pointer}
+.tabs button.on{background:#eee;color:#000}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shop article{display:flex;flex-direction:column;gap:7px;text-align:center;padding:10px;background:rgba(8,8,12,.88);border:1px solid #444;border-radius:8px}
+.shop article[hidden]{display:none}
+.pic{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;border-radius:5px;background:#17171d;font-size:34px}
+.pic img{width:100%;height:100%;object-fit:cover}
+.shop h3{font-size:12px}.shop p{font-size:11px;color:#ff8a9c}.shop strong{font-size:20px;margin-top:auto}
+.shop a{display:block;padding:8px;border-radius:5px;background:#eee;color:#000;font-size:12px;font-weight:700;text-decoration:none}
+.shop a.alt{background:none;color:#ddd;border:1px solid #555}
+.apk{display:block;margin-top:14px;padding:14px;text-align:center;color:#fff;border:1px solid #6c6;border-radius:8px;background:rgba(8,8,12,.85);text-decoration:none;font-weight:600}
+.wafab{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;font-size:30px;z-index:20;box-shadow:0 6px 18px #000}
+footer{padding-bottom:70px}
+.giant{width:min(50%,330px)}.giant.l{left:-28%}.giant.r{right:-28%}
+@keyframes hantam{0%,100%{opacity:.2;transform:translateX(-14%) rotate(-8deg)}55%{opacity:.6;transform:translateX(-6%) rotate(-12deg)}68%{opacity:.75;transform:translateX(7%) rotate(6deg)}82%{opacity:.5;transform:translateX(4%) rotate(3deg)}}
+@keyframes retak{0%,70%,90%,100%{opacity:0}74%,84%{opacity:.2}}
+#lidah{opacity:.4}
+.pic img[src="asset/deputy.jpg"]{object-fit:contain;background:#000}.pic:has(img[src="asset/deputy.jpg"]){background:#000}
+.pic img[src$="-hitam.png"]{object-fit:contain;background:#000}.pic:has(img[src$="-hitam.png"]){background:#000}
+</style>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         BACKGROUND
+    ====================================================== -->
+
+    <div class="bg" aria-hidden="true"><div class="scene"></div><div class="scene figure"></div><div class="fog"></div></div>
+<div id="background-effects"></div>
+
+
+    <!-- =====================================================
+         SHARE BUTTON
+    ====================================================== -->
+
+    <button
+        class="share-btn"
+        onclick="sharePage()"
+        title="Bagikan"
+    >
+        <i class="fas fa-share-nodes"></i>
+    </button>
+
+
+    <main class="container">
+
+
+        <!-- =================================================
+             PROFILE
+        ================================================== -->
+
+        <div class="profile">
+
+            <div class="ring"><img src="asset/anime.jpg" alt="Alann" class="profile-image"><svg class="deco" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="bn" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#b9b9b9"/><stop offset="1" stop-color="#444"/></linearGradient><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#3a3a3a"/><stop offset=".6" stop-color="#9a9a9a"/><stop offset="1" stop-color="#d0d0d0"/></linearGradient></defs><g transform=""><path d="M110 70C10 100 10 300 110 330C62 270 62 130 110 70Z" fill="#050505" stroke="#ccc" stroke-width="5"/></g><g transform="translate(400 0) scale(-1 1)"><path d="M110 70C10 100 10 300 110 330C62 270 62 130 110 70Z" fill="#050505" stroke="#ccc" stroke-width="5"/></g><g fill="url(#bn)" stroke="#111" stroke-width="2">{teeth}</g><g transform=""><g class="tongue"><path d="M62 190C100 205 92 250 62 275C42 292 40 320 18 342C16 305 14 285 34 260C54 236 50 220 46 205Z" fill="url(#tg)" stroke="#111" stroke-width="3"/><path d="M57 198C78 230 60 252 45 272Q30 295 24 322" fill="none" stroke="#222" stroke-width="3"/></g></g><g transform="translate(400 0) scale(-1 1)"><g class="tongue"><path d="M62 190C100 205 92 250 62 275C42 292 40 320 18 342C16 305 14 285 34 260C54 236 50 220 46 205Z" fill="url(#tg)" stroke="#111" stroke-width="3"/><path d="M57 198C78 230 60 252 45 272Q30 295 24 322" fill="none" stroke="#222" stroke-width="3"/></g></g><g fill="url(#bn)" stroke="#111" stroke-width="1.5"><g transform="translate(48 20) rotate(8)"><g class="grip"><path d="M-87.1 110.6Q-35.3 87.6 20.4 78.7Q26.7 67.6 15.6 61.3Q-36.7 82.4 -92.9 89.4Z"/><circle cx="-90" cy="100" r="8.8"/><path d="M-86.7 136.4Q-35.2 109.1 20.9 93.5Q25.5 83.1 15.1 78.5Q-36.8 104.9 -93.3 119.6Z"/><circle cx="-90" cy="128" r="7.2"/><path d="M24.6 66.6Q37.1 47.1 55.5 33.5Q55.5 26.5 48.5 26.5Q34.9 44.9 15.4 57.4Z"/><circle cx="20" cy="62" r="5.2"/><path d="M54.2 35.1Q66.5 25.3 81.6 21.7Q83.7 16.4 78.4 14.3Q65.5 22.7 49.8 24.9Z"/><circle cx="52" cy="30" r="4.4"/><path d="M78.6 22.3Q91.6 23.1 103.1 28.8Q106.8 26.9 104.9 23.2Q92.4 20.9 81.4 13.7Z"/><circle cx="80" cy="18" r="3.6"/><path class="nail" d="M103 30Q125 33 113 44Q113 29 105 22Z"/><path d="M27.4 74.6Q43.8 58.9 64.6 50.3Q66.3 43.4 59.4 41.7Q42.2 56.1 20.6 63.4Z"/><circle cx="24" cy="69" r="5.2"/><path d="M63.2 51.4Q78.3 43.8 94.9 42.9Q97.9 38.1 93.1 35.1Q77.7 41.2 60.8 40.6Z"/><circle cx="62" cy="46" r="4.4"/><path d="M91.9 43.0Q105.5 46.5 116.6 54.6Q120.6 53.4 119.4 49.4Q106.5 44.5 96.1 35.0Z"/><circle cx="94" cy="39" r="3.6"/><path class="nail" d="M116 56Q137 62 124 71Q126 56 120 48Z"/><path d="M25.7 82.3Q43.4 72.6 63.3 70.8Q66.8 64.7 60.7 61.2Q42.6 69.4 22.3 69.7Z"/><circle cx="24" cy="76" r="5.2"/><path d="M62.3 71.5Q79.1 66.4 96.2 68.0Q100.0 63.8 95.8 60.0Q78.9 63.6 61.7 60.5Z"/><circle cx="62" cy="66" r="4.4"/><path d="M93.2 67.5Q105.3 72.9 114.1 82.3Q118.3 81.9 117.9 77.7Q106.7 71.1 98.8 60.5Z"/><circle cx="96" cy="64" r="3.6"/><path class="nail" d="M114 83Q133 94 118 100Q123 86 118 77Z"/><path d="M21.2 88.4Q37.8 85.6 53.4 91.0Q59.0 86.6 54.6 81.0Q38.2 82.4 22.8 75.6Z"/><circle cx="22" cy="82" r="5.2"/><path d="M53.5 91.5Q68.9 88.9 83.6 93.0Q88.0 89.4 84.4 85.0Q69.1 86.1 54.5 80.5Z"/><circle cx="54" cy="86" r="4.4"/><path d="M80.7 92.1Q91.2 98.3 97.8 108.1Q102.1 108.2 102.2 103.9Q92.8 96.7 87.3 85.9Z"/><circle cx="84" cy="89" r="3.6"/><path class="nail" d="M97 109Q115 122 99 126Q106 113 103 103Z"/><path d="M11.1 90.3Q21.8 95.1 26.2 105.3Q33.3 105.8 33.8 98.7Q24.2 92.9 20.9 81.7Z"/><circle cx="16" cy="86" r="5.2"/><path d="M27.0 106.6Q39.3 109.7 47.8 118.4Q53.4 117.2 52.2 111.6Q40.7 107.3 33.0 97.4Z"/><circle cx="30" cy="102" r="4.4"/><path d="M50.7 119.5Q60.2 114.6 70.4 115.0Q73.0 111.6 69.6 109.0Q59.8 112.4 49.3 110.5Z"/><circle cx="50" cy="115" r="3.6"/><path class="nail" d="M71 116Q92 109 86 124Q79 111 69 108Z"/></g></g><g transform="translate(352 20) scale(-1 1) rotate(8)"><g class="grip"><path d="M-87.1 110.6Q-35.3 87.6 20.4 78.7Q26.7 67.6 15.6 61.3Q-36.7 82.4 -92.9 89.4Z"/><circle cx="-90" cy="100" r="8.8"/><path d="M-86.7 136.4Q-35.2 109.1 20.9 93.5Q25.5 83.1 15.1 78.5Q-36.8 104.9 -93.3 119.6Z"/><circle cx="-90" cy="128" r="7.2"/><path d="M24.6 66.6Q37.1 47.1 55.5 33.5Q55.5 26.5 48.5 26.5Q34.9 44.9 15.4 57.4Z"/><circle cx="20" cy="62" r="5.2"/><path d="M54.2 35.1Q66.5 25.3 81.6 21.7Q83.7 16.4 78.4 14.3Q65.5 22.7 49.8 24.9Z"/><circle cx="52" cy="30" r="4.4"/><path d="M78.6 22.3Q91.6 23.1 103.1 28.8Q106.8 26.9 104.9 23.2Q92.4 20.9 81.4 13.7Z"/><circle cx="80" cy="18" r="3.6"/><path class="nail" d="M103 30Q125 33 113 44Q113 29 105 22Z"/><path d="M27.4 74.6Q43.8 58.9 64.6 50.3Q66.3 43.4 59.4 41.7Q42.2 56.1 20.6 63.4Z"/><circle cx="24" cy="69" r="5.2"/><path d="M63.2 51.4Q78.3 43.8 94.9 42.9Q97.9 38.1 93.1 35.1Q77.7 41.2 60.8 40.6Z"/><circle cx="62" cy="46" r="4.4"/><path d="M91.9 43.0Q105.5 46.5 116.6 54.6Q120.6 53.4 119.4 49.4Q106.5 44.5 96.1 35.0Z"/><circle cx="94" cy="39" r="3.6"/><path class="nail" d="M116 56Q137 62 124 71Q126 56 120 48Z"/><path d="M25.7 82.3Q43.4 72.6 63.3 70.8Q66.8 64.7 60.7 61.2Q42.6 69.4 22.3 69.7Z"/><circle cx="24" cy="76" r="5.2"/><path d="M62.3 71.5Q79.1 66.4 96.2 68.0Q100.0 63.8 95.8 60.0Q78.9 63.6 61.7 60.5Z"/><circle cx="62" cy="66" r="4.4"/><path d="M93.2 67.5Q105.3 72.9 114.1 82.3Q118.3 81.9 117.9 77.7Q106.7 71.1 98.8 60.5Z"/><circle cx="96" cy="64" r="3.6"/><path class="nail" d="M114 83Q133 94 118 100Q123 86 118 77Z"/><path d="M21.2 88.4Q37.8 85.6 53.4 91.0Q59.0 86.6 54.6 81.0Q38.2 82.4 22.8 75.6Z"/><circle cx="22" cy="82" r="5.2"/><path d="M53.5 91.5Q68.9 88.9 83.6 93.0Q88.0 89.4 84.4 85.0Q69.1 86.1 54.5 80.5Z"/><circle cx="54" cy="86" r="4.4"/><path d="M80.7 92.1Q91.2 98.3 97.8 108.1Q102.1 108.2 102.2 103.9Q92.8 96.7 87.3 85.9Z"/><circle cx="84" cy="89" r="3.6"/><path class="nail" d="M97 109Q115 122 99 126Q106 113 103 103Z"/><path d="M11.1 90.3Q21.8 95.1 26.2 105.3Q33.3 105.8 33.8 98.7Q24.2 92.9 20.9 81.7Z"/><circle cx="16" cy="86" r="5.2"/><path d="M27.0 106.6Q39.3 109.7 47.8 118.4Q53.4 117.2 52.2 111.6Q40.7 107.3 33.0 97.4Z"/><circle cx="30" cy="102" r="4.4"/><path d="M50.7 119.5Q60.2 114.6 70.4 115.0Q73.0 111.6 69.6 109.0Q59.8 112.4 49.3 110.5Z"/><circle cx="50" cy="115" r="3.6"/><path class="nail" d="M71 116Q92 109 86 124Q79 111 69 108Z"/></g></g><g transform="translate(52 380) scale(1 -1) rotate(8)"><g class="grip"><path d="M-87.1 110.6Q-35.3 87.6 20.4 78.7Q26.7 67.6 15.6 61.3Q-36.7 82.4 -92.9 89.4Z"/><circle cx="-90" cy="100" r="8.8"/><path d="M-86.7 136.4Q-35.2 109.1 20.9 93.5Q25.5 83.1 15.1 78.5Q-36.8 104.9 -93.3 119.6Z"/><circle cx="-90" cy="128" r="7.2"/><path d="M24.6 66.6Q37.1 47.1 55.5 33.5Q55.5 26.5 48.5 26.5Q34.9 44.9 15.4 57.4Z"/><circle cx="20" cy="62" r="5.2"/><path d="M54.2 35.1Q66.5 25.3 81.6 21.7Q83.7 16.4 78.4 14.3Q65.5 22.7 49.8 24.9Z"/><circle cx="52" cy="30" r="4.4"/><path d="M78.6 22.3Q91.6 23.1 103.1 28.8Q106.8 26.9 104.9 23.2Q92.4 20.9 81.4 13.7Z"/><circle cx="80" cy="18" r="3.6"/><path class="nail" d="M103 30Q125 33 113 44Q113 29 105 22Z"/><path d="M27.4 74.6Q43.8 58.9 64.6 50.3Q66.3 43.4 59.4 41.7Q42.2 56.1 20.6 63.4Z"/><circle cx="24" cy="69" r="5.2"/><path d="M63.2 51.4Q78.3 43.8 94.9 42.9Q97.9 38.1 93.1 35.1Q77.7 41.2 60.8 40.6Z"/><circle cx="62" cy="46" r="4.4"/><path d="M91.9 43.0Q105.5 46.5 116.6 54.6Q120.6 53.4 119.4 49.4Q106.5 44.5 96.1 35.0Z"/><circle cx="94" cy="39" r="3.6"/><path class="nail" d="M116 56Q137 62 124 71Q126 56 120 48Z"/><path d="M25.7 82.3Q43.4 72.6 63.3 70.8Q66.8 64.7 60.7 61.2Q42.6 69.4 22.3 69.7Z"/><circle cx="24" cy="76" r="5.2"/><path d="M62.3 71.5Q79.1 66.4 96.2 68.0Q100.0 63.8 95.8 60.0Q78.9 63.6 61.7 60.5Z"/><circle cx="62" cy="66" r="4.4"/><path d="M93.2 67.5Q105.3 72.9 114.1 82.3Q118.3 81.9 117.9 77.7Q106.7 71.1 98.8 60.5Z"/><circle cx="96" cy="64" r="3.6"/><path class="nail" d="M114 83Q133 94 118 100Q123 86 118 77Z"/><path d="M21.2 88.4Q37.8 85.6 53.4 91.0Q59.0 86.6 54.6 81.0Q38.2 82.4 22.8 75.6Z"/><circle cx="22" cy="82" r="5.2"/><path d="M53.5 91.5Q68.9 88.9 83.6 93.0Q88.0 89.4 84.4 85.0Q69.1 86.1 54.5 80.5Z"/><circle cx="54" cy="86" r="4.4"/><path d="M80.7 92.1Q91.2 98.3 97.8 108.1Q102.1 108.2 102.2 103.9Q92.8 96.7 87.3 85.9Z"/><circle cx="84" cy="89" r="3.6"/><path class="nail" d="M97 109Q115 122 99 126Q106 113 103 103Z"/><path d="M11.1 90.3Q21.8 95.1 26.2 105.3Q33.3 105.8 33.8 98.7Q24.2 92.9 20.9 81.7Z"/><circle cx="16" cy="86" r="5.2"/><path d="M27.0 106.6Q39.3 109.7 47.8 118.4Q53.4 117.2 52.2 111.6Q40.7 107.3 33.0 97.4Z"/><circle cx="30" cy="102" r="4.4"/><path d="M50.7 119.5Q60.2 114.6 70.4 115.0Q73.0 111.6 69.6 109.0Q59.8 112.4 49.3 110.5Z"/><circle cx="50" cy="115" r="3.6"/><path class="nail" d="M71 116Q92 109 86 124Q79 111 69 108Z"/></g></g><g transform="translate(348 380) scale(-1 -1) rotate(8)"><g class="grip"><path d="M-87.1 110.6Q-35.3 87.6 20.4 78.7Q26.7 67.6 15.6 61.3Q-36.7 82.4 -92.9 89.4Z"/><circle cx="-90" cy="100" r="8.8"/><path d="M-86.7 136.4Q-35.2 109.1 20.9 93.5Q25.5 83.1 15.1 78.5Q-36.8 104.9 -93.3 119.6Z"/><circle cx="-90" cy="128" r="7.2"/><path d="M24.6 66.6Q37.1 47.1 55.5 33.5Q55.5 26.5 48.5 26.5Q34.9 44.9 15.4 57.4Z"/><circle cx="20" cy="62" r="5.2"/><path d="M54.2 35.1Q66.5 25.3 81.6 21.7Q83.7 16.4 78.4 14.3Q65.5 22.7 49.8 24.9Z"/><circle cx="52" cy="30" r="4.4"/><path d="M78.6 22.3Q91.6 23.1 103.1 28.8Q106.8 26.9 104.9 23.2Q92.4 20.9 81.4 13.7Z"/><circle cx="80" cy="18" r="3.6"/><path class="nail" d="M103 30Q125 33 113 44Q113 29 105 22Z"/><path d="M27.4 74.6Q43.8 58.9 64.6 50.3Q66.3 43.4 59.4 41.7Q42.2 56.1 20.6 63.4Z"/><circle cx="24" cy="69" r="5.2"/><path d="M63.2 51.4Q78.3 43.8 94.9 42.9Q97.9 38.1 93.1 35.1Q77.7 41.2 60.8 40.6Z"/><circle cx="62" cy="46" r="4.4"/><path d="M91.9 43.0Q105.5 46.5 116.6 54.6Q120.6 53.4 119.4 49.4Q106.5 44.5 96.1 35.0Z"/><circle cx="94" cy="39" r="3.6"/><path class="nail" d="M116 56Q137 62 124 71Q126 56 120 48Z"/><path d="M25.7 82.3Q43.4 72.6 63.3 70.8Q66.8 64.7 60.7 61.2Q42.6 69.4 22.3 69.7Z"/><circle cx="24" cy="76" r="5.2"/><path d="M62.3 71.5Q79.1 66.4 96.2 68.0Q100.0 63.8 95.8 60.0Q78.9 63.6 61.7 60.5Z"/><circle cx="62" cy="66" r="4.4"/><path d="M93.2 67.5Q105.3 72.9 114.1 82.3Q118.3 81.9 117.9 77.7Q106.7 71.1 98.8 60.5Z"/><circle cx="96" cy="64" r="3.6"/><path class="nail" d="M114 83Q133 94 118 100Q123 86 118 77Z"/><path d="M21.2 88.4Q37.8 85.6 53.4 91.0Q59.0 86.6 54.6 81.0Q38.2 82.4 22.8 75.6Z"/><circle cx="22" cy="82" r="5.2"/><path d="M53.5 91.5Q68.9 88.9 83.6 93.0Q88.0 89.4 84.4 85.0Q69.1 86.1 54.5 80.5Z"/><circle cx="54" cy="86" r="4.4"/><path d="M80.7 92.1Q91.2 98.3 97.8 108.1Q102.1 108.2 102.2 103.9Q92.8 96.7 87.3 85.9Z"/><circle cx="84" cy="89" r="3.6"/><path class="nail" d="M97 109Q115 122 99 126Q106 113 103 103Z"/><path d="M11.1 90.3Q21.8 95.1 26.2 105.3Q33.3 105.8 33.8 98.7Q24.2 92.9 20.9 81.7Z"/><circle cx="16" cy="86" r="5.2"/><path d="M27.0 106.6Q39.3 109.7 47.8 118.4Q53.4 117.2 52.2 111.6Q40.7 107.3 33.0 97.4Z"/><circle cx="30" cy="102" r="4.4"/><path d="M50.7 119.5Q60.2 114.6 70.4 115.0Q73.0 111.6 69.6 109.0Q59.8 112.4 49.3 110.5Z"/><circle cx="50" cy="115" r="3.6"/><path class="nail" d="M71 116Q92 109 86 124Q79 111 69 108Z"/></g></g></g><path transform="translate(40 60) scale(1.6)" d="M0 8C-14-2-10-16 0-8 10-16 14-2 0 8Z" fill="#0a0a0a" stroke="#ddd" stroke-width="1.5"/><path transform="translate(75 30) scale(1)" d="M0 8C-14-2-10-16 0-8 10-16 14-2 0 8Z" fill="#0a0a0a" stroke="#ddd" stroke-width="1.5"/><path transform="translate(355 95) scale(1.7)" d="M0 8C-14-2-10-16 0-8 10-16 14-2 0 8Z" fill="#0a0a0a" stroke="#ddd" stroke-width="1.5"/><path transform="translate(48 330) scale(1.2)" d="M0 8C-14-2-10-16 0-8 10-16 14-2 0 8Z" fill="#0a0a0a" stroke="#ddd" stroke-width="1.5"/><path transform="translate(150 378) scale(1.8)" d="M0 8C-14-2-10-16 0-8 10-16 14-2 0 8Z" fill="#0a0a0a" stroke="#ddd" stroke-width="1.5"/><path transform="translate(230 388) scale(1.1)" d="M0 8C-14-2-10-16 0-8 10-16 14-2 0 8Z" fill="#0a0a0a" stroke="#ddd" stroke-width="1.5"/><path transform="translate(290 255) scale(1.3)" d="M0 8C-14-2-10-16 0-8 10-16 14-2 0 8Z" fill="#0a0a0a" stroke="#ddd" stroke-width="1.5"/></svg></div>
+
+            <h1>
+                alann
+
+                <span class="verified">
+                    <i class="fas fa-check"></i>
+                </span>
+            </h1>
+
+            <p class="username">
+                @anubiszkw
+            </p>
+
+            <p class="bio">
+                Web Developer • Informatics Engineering Student
+                <br>
+                I thought I would be alone until I died.
+            </p>
+
+
+            <!-- SOCIAL -->
+
+            <div class="socials">
+
+                <a
+                    href="https://www.instagram.com/minilockness"
+                    target="_blank"
+                    class="social"
+                    aria-label="Instagram"
+                >
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a
+                    href="https://www.tiktok.com/@alanmobi15"
+                    target="_blank"
+                    class="social"
+                    aria-label="TikTok"
+                >
+                    <i class="fab fa-tiktok"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             LINKS
+        ================================================== -->
+
+        <div class="links">
+
+
+            <!-- DONATE -->
+
+            <a
+                href="https://sociabuzz.com/lanstore/tribe"
+                target="_blank"
+                class="link-card"
+            >
+
+                <span class="link-icon">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </span>
+
+                <span class="link-text">
+                    DONATE DISINI
+                </span>
+
+                <span class="link-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </span>
+
+            </a>
+             <a href="#setmobi" class="link-card">
+<span class="link-icon"><i class="fas fa-tags"></i></span>
+<span class="link-text">HARGA SET MOBI</span>
+</a>
+
+
+            <!-- WHATSAPP -->
+
+            <a
+                href="https://whatsapp.com/channel/0029VbCymeV7oQhZf169O818"
+                target="_blank"
+                class="link-card"
+            >
+
+                <span class="link-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </span>
+
+                <span class="link-text">
+                    SALURAN WHATSAPP
+                </span>
+
+                <span class="link-arrow">
+                    <i class="fas fa-chevron-right"></i>
+                </span>
+
+            </a>
+
+
+
+            <!-- SNAKE -->
+
+            <a
+                href="#snake"
+                class="link-card"
+            >
+
+                <span class="link-icon">
+                    🐍
+                </span>
+
+                <span class="link-text">
+                    MAIN GAME SNAKE
+                </span>
+
+                <span class="link-arrow">
+                    <i class="fas fa-gamepad"></i>
+                </span>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- =================================================
+             SNAKE GAME
+        ================================================== -->
+
+        <section class="section" id="setmobi">
+<h2 class="section-title">Harga Set Mobi</h2>
+<div class="tabs"><button data-f="SEMUA">SEMUA</button><button data-f="NEBULA MOUSE PRO">NEBULA MOUSE PRO</button><button data-f="GGMP 2">GGMP 2</button><button data-f="GGMP 3">GGMP 3</button><button data-f="DEPUTY TOOLS">DEPUTY TOOLS</button></div>
+<div class="shop">
+<article data-t="NEBULA MOUSE PRO"><div class="pic"><img src="asset/nebula.webp" alt="SET MOBI NEBULA V1" loading="lazy"></div><h3>SET MOBI NEBULA V1</h3><strong>10K</strong><a href="https://wa.me/6289531403110?text=Bang%20Alan%20minta%20kiris%20mau%20buy%20SET%20MOBI%20NEBULA%20V1%20CEPATTT%21%21%21" target="_blank" rel="noopener">Beli</a><a class="alt" href="https://www.tiktok.com/@alanmobi15/video/7711382087068077318?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener">Lihat gameplay</a></article>
+<article data-t="GGMP 2"><div class="pic"><img src="asset/ggmp2-hitam.png" alt="SET MOBI GGMP 2 RESO FULLSET" loading="lazy"></div><h3>SET MOBI GGMP 2 RESO FULLSET</h3><strong>20K</strong><a href="https://wa.me/6289531403110?text=Bang%20Alan%20minta%20kiris%20mau%20buy%20SET%20MOBI%20GGMP%202%20RESO%20FULLSET%20CEPATTT%21%21%21" target="_blank" rel="noopener">Beli</a><a class="alt" href="https://www.tiktok.com/@alanmobi15/video/7634683135258561812?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener">Lihat gameplay</a></article>
+<article data-t="GGMP 3"><div class="pic"><img src="asset/ggmp3-hitam.png" alt="SET MOBI GGMP 3 V1 (MID SENS)" loading="lazy"></div><h3>SET MOBI GGMP 3 V1 (MID SENS)</h3><strong>GRATIS</strong><a href="https://whatsapp.com/channel/0029VbCymeV7oQhZf169O818" target="_blank" rel="noopener">Ambil gratis</a></article>
+<article data-t="GGMP 3"><div class="pic"><img src="asset/ggmp3-hitam.png" alt="SET MOBI GGMP 3 V2 (MEDIUM SENS)" loading="lazy"></div><h3>SET MOBI GGMP 3 V2 (MEDIUM SENS)</h3><strong>10K</strong><a href="https://wa.me/6289531403110?text=Bang%20Alan%20minta%20kiris%20mau%20buy%20SET%20MOBI%20GGMP%203%20V2%20%28MEDIUM%20SENS%29%20CEPATTT%21%21%21" target="_blank" rel="noopener">Beli</a><a class="alt" href="https://www.tiktok.com/@alanmobi15/video/7686421534738484496?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener">Lihat gameplay</a></article>
+<article data-t="GGMP 3"><div class="pic"><img src="asset/ggmp3-hitam.png" alt="SET MOBI GGMP 3 V3 (LOW SENS)" loading="lazy"></div><h3>SET MOBI GGMP 3 V3 (LOW SENS)</h3><strong>10K</strong><a href="https://wa.me/6289531403110?text=Bang%20Alan%20minta%20kiris%20mau%20buy%20SET%20MOBI%20GGMP%203%20V3%20%28LOW%20SENS%29%20CEPATTT%21%21%21" target="_blank" rel="noopener">Beli</a><a class="alt" href="https://www.tiktok.com/@alanmobi15/video/7705365229152095506?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener">Lihat gameplay</a></article>
+<article data-t="GGMP 3"><div class="pic"><img src="asset/ggmp3-hitam.png" alt="SET MOBI GGMP 3 V4 PRIVATE (HIGH SENS)" loading="lazy"></div><h3>SET MOBI GGMP 3 V4 PRIVATE (HIGH SENS)</h3><strong>10K</strong><a href="https://wa.me/6289531403110?text=Bang%20Alan%20minta%20kiris%20mau%20buy%20SET%20MOBI%20GGMP%203%20V4%20PRIVATE%20%28HIGH%20SENS%29%20CEPATTT%21%21%21" target="_blank" rel="noopener">Beli</a><a class="alt" href="https://www.tiktok.com/@alanmobi15/video/7708193246043704597?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener">Lihat gameplay</a></article>
+<article data-t="DEPUTY TOOLS"><div class="pic"><img src="asset/deputy.jpg" alt="Logo Deputy Tools" loading="lazy"></div><h3>SET DEPUTY TOOLS V1</h3><p>Bonus lisensi permanen BiszOptimize</p><strong>20K</strong><a href="https://wa.me/6289531403110?text=Bang%20Alan%20minta%20kiris%20mau%20buy%20SET%20DEPUTY%20TOOLS%20V1%20CEPATTT%21%21%21" target="_blank" rel="noopener">Beli</a><a class="alt" href="https://www.tiktok.com/@alanmobi15/video/7723084078685113652?is_from_webapp=1&amp;sender_device=pc&amp;web_id=7691268775806961173" target="_blank" rel="noopener">Lihat gameplay</a></article>
+<article data-t="DEPUTY TOOLS"><div class="pic"><img src="asset/deputy.jpg" alt="Logo Deputy Tools" loading="lazy"></div><h3>SET DEPUTY TOOLS V2 RESO</h3><strong>10K</strong><a href="https://wa.me/6289531403110?text=Bang%20Alan%20minta%20kiris%20mau%20buy%20SET%20DEPUTY%20TOOLS%20V2%20RESO%20CEPATTT%21%21%21" target="_blank" rel="noopener">Beli</a></article>
+</div>
+<a class="apk" href="asset/BiszOptimize.apk" download><i class="fab fa-android"></i> Download BiszOptimize (APK)</a>
+</section>
+<section
+            id="snake"
+            class="section"
+        >
+
+            <h2 class="section-title">
+                Snake Game
+            </h2>
+
+
+            <div class="game-wrapper">
+
+
+                <!-- GAME HEADER -->
+
+                <div class="game-header">
+
+                    <div class="game-title">
+
+                        <i class="fas fa-gamepad"></i>
+
+                        <span>
+                            Snake
+                        </span>
+
+                    </div>
+
+
+                    <div class="score-box">
+
+                        Score:
+                        <span id="score">
+                            0
+                        </span>
+
+                        &nbsp;|&nbsp;
+
+                        Level: <span id="level">1</span> &nbsp;|&nbsp; Best:
+                        <span id="highScore">
+                            0
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CANVAS -->
+
+                <canvas
+                    id="snakeCanvas"
+                    width="400"
+                    height="400"
+                ></canvas>
+
+
+                <!-- MESSAGE -->
+
+                <p
+                    id="gameMessage"
+                    class="game-message"
+                >
+                    Gunakan tombol panah atau kontrol di bawah.
+                </p>
+
+
+                <!-- GAME BUTTON -->
+
+                <div class="game-buttons">
+
+                    <button
+                        class="game-btn"
+                        id="play"
+                    >
+                        <i class="fas fa-play"></i>
+                        Mulai
+                    </button>
+
+                    <button
+                        class="game-btn"
+                        id="reset"
+                    >
+                        <i class="fas fa-rotate-right"></i>
+                        Restart
+                    </button>
+
+                </div>
+
+
+                <!-- MOBILE CONTROLS -->
+
+                <div class="game-controls">
+
+                    <button
+                        class="control-btn control-up"
+                        data-d="0,-1"
+                    >
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+
+                    <button
+                        class="control-btn control-left"
+                        data-d="-1,0"
+                    >
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <button
+                        class="control-btn control-down"
+                        data-d="0,1"
+                    >
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+
+                    <button
+                        class="control-btn control-right"
+                        data-d="1,0"
+                    >
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer>
+
+            <p>
+                © 2026 Muh Arlan S
+            </p>
+
+            <p style="margin-top: 5px;">
+                WE LOVE CODING
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+
+        /* =================================================
+           BACKGROUND PARTICLES
+        ================================================== */
+
+        const background =
+            document.getElementById(
+                'background-effects'
+            );
+
+
+        for (let i = 0; i < 45; i++) {
+
+            const particle =
+                document.createElement('div');
+
+
+            particle.className =
+                'particle';
+
+
+            const size =
+                Math.random() * 4 + 2;
+
+
+            particle.style.width =
+                `${size}px`;
+
+            particle.style.height =
+                `${size}px`;
+
+
+            let x =
+                Math.random() * 100;
+
+            let y =
+                Math.random() * 100;
+
+
+            const speedX =
+                (Math.random() - 0.5) * 0.08;
+
+            const speedY =
+                (Math.random() - 0.5) * 0.08;
+
+
+            particle.style.left =
+                `${x}%`;
+
+            particle.style.top =
+                `${y}%`;
+
+
+            background.appendChild(
+                particle
+            );
+
+
+            function animateParticle() {
+
+                x += speedX;
+
+                y += speedY;
+
+
+                if (x < 0 || x > 100) {
+                    x = Math.random() * 100;
+                }
+
+
+                if (y < 0 || y > 100) {
+                    y = Math.random() * 100;
+                }
+
+
+                particle.style.left =
+                    `${x}%`;
+
+                particle.style.top =
+                    `${y}%`;
+
+
+                requestAnimationFrame(
+                    animateParticle
+                );
+            }
+
+
+            animateParticle();
+
+        }
+
+
+        /* =================================================
+           FLOATING SHAPES
+        ================================================== */
+
+        for (let i = 0; i < 7; i++) {
+
+            const shape =
+                document.createElement('div');
+
+
+            shape.className =
+                'shape';
+
+
+            const size =
+                Math.random() * 120 + 60;
+
+
+            shape.style.width =
+                `${size}px`;
+
+            shape.style.height =
+                `${size}px`;
+
+
+            shape.style.left =
+                `${Math.random() * 100}%`;
+
+            shape.style.top =
+                `${Math.random() * 100}%`;
+
+
+            background.appendChild(
+                shape
+            );
+
+
+            let rotation =
+                Math.random() * 360;
+
+
+            function rotateShape() {
+
+                rotation += 0.05;
+
+
+                shape.style.transform =
+                    `rotate(${rotation}deg)`;
+
+
+                requestAnimationFrame(
+                    rotateShape
+                );
+            }
+
+
+            rotateShape();
+
+        }
+
+
+        /* =================================================
+           SHARE
+        ================================================== */
+
+        function sharePage() {
+
+            if (navigator.share) {
+
+                navigator.share({
+
+                    title: 'ARLNXDS_',
+
+                    text: 'Check out my links',
+
+                    url: window.location.href
+
+                });
+
+            } else {
+
+                navigator.clipboard.writeText(
+                    window.location.href
+                );
+
+                alert(
+                    'Link berhasil disalin!'
+                );
+            }
+
+        }
+
+
+        const $=id=>document.getElementById(id),x=$('snakeCanvas').getContext('2d'),N=20,S=20;
+let snake,dir,queue,food,gold,rocks,sparks=[],score,level,combo,last,eaten,timer,run=false,over=false,hi=0,ac;
+try{hi=+localStorage.getItem('snakeHighScore')||0}catch(e){}
+function beep(f){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.08)}catch(e){}}
+function free(){let p;do p={x:Math.random()*N|0,y:Math.random()*N|0};while([...snake,...rocks,food,gold].some(q=>q&&q.x==p.x&&q.y==p.y)||(p.y==snake[0].y&&Math.abs(p.x-snake[0].x)<5));return p}
+function hud(){$('score').textContent=score;$('level').textContent=level;$('highScore').textContent=hi}
+function reset(){clearTimeout(timer);run=over=false;snake=[{x:6,y:10},{x:5,y:10},{x:4,y:10}];dir={x:1,y:0};queue=[];rocks=[];food=gold=null;food=free();score=eaten=combo=last=0;level=1;sparks=[];$('play').textContent='Mulai';hud();draw()}
+function box(p,c,r=6,pad=1){x.fillStyle=c;x.beginPath();x.roundRect(p.x*S+pad,p.y*S+pad,S-pad*2,S-pad*2,r);x.fill()}
+function draw(){x.fillStyle='#09090c';x.fillRect(0,0,400,400);
+for(let i=0;i<N;i++)for(let j=i%2;j<N;j+=2){x.fillStyle='#121217';x.fillRect(i*S,j*S,S,S)}
+rocks.forEach(r=>box(r,'#55555f',4));
+x.shadowBlur=14;x.shadowColor='#e03650';box(food,'#e03650',10,3);
+if(gold){x.shadowColor='#ffd98a';box(gold,gold.t>10||gold.t%2?'#ffd98a':'#8a7448',10)}
+x.shadowBlur=0;
+snake.forEach((p,i)=>box(p,i?`hsl(0 0% ${Math.max(35,75-i*3)}%)`:'#f4f4f8',i?6:8));
+const h=snake[0];x.fillStyle='#000';for(const s of[-4,4]){x.beginPath();x.arc(h.x*S+10+dir.x*4+dir.y*s,h.y*S+10+dir.y*4+dir.x*s,2,0,7);x.fill()}
+sparks=sparks.filter(p=>p.l-->0);sparks.forEach(p=>{p.x+=p.a;p.y+=p.b;x.fillStyle=p.c;x.fillRect(p.x,p.y,3,3)})}
+function burst(p,c){for(let i=0;i<14;i++)sparks.push({x:p.x*S+10,y:p.y*S+10,a:Math.random()*8-4,b:Math.random()*8-4,l:5,c})}
+function step(){if(!run)return;dir=queue.shift()||dir;
+const h={x:(snake[0].x+dir.x+N)%N,y:(snake[0].y+dir.y+N)%N},at=p=>p&&p.x==h.x&&p.y==h.y,ate=at(food),bonus=at(gold);
+if(rocks.some(at)||snake.slice(0,ate||bonus?undefined:-1).some(at)){run=false;over=true;beep(120);$('gameMessage').textContent=`Game over! Skor kamu ${score}. Gas lagi?`;$('play').textContent='Main lagi';return}
+snake.unshift(h);
+if(ate){const now=Date.now();combo=now-last<4000?combo+1:1;last=now;score+=Math.min(combo,5);eaten++;burst(h,'#e03650');beep(440+combo*80);$('gameMessage').textContent=combo>1?`Combo x${Math.min(combo,5)}!`:'Nyam!';
+if(eaten%5==0){level++;rocks.push(free(),free());$('gameMessage').textContent=`Naik ke level ${level}. Awas batu!`}
+food=free();if(!gold&&eaten%4==0){gold=free();gold.t=45}}
+else if(bonus){score+=10;gold=null;burst(h,'#ffd98a');beep(990);$('gameMessage').textContent='Bonus emas +10!'}
+else snake.pop();
+if(gold&&--gold.t<=0)gold=null;
+if(score>hi){hi=score;try{localStorage.setItem('snakeHighScore',hi)}catch(e){}}
+hud();draw();timer=setTimeout(step,Math.max(70,150-level*10))}
+function toggle(){if(over)reset();run=!run;clearTimeout(timer);$('play').textContent=run?'Jeda':'Lanjut';if(run)step()}
+function turn(a,b){const l=queue.at(-1)||dir;if(queue.length<2&&a*l.x+b*l.y==0)queue.push({x:a,y:b})}
+$('play').onclick=toggle;$('reset').onclick=reset;
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>turn(...b.dataset.d.split(',').map(Number)));
+addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d&&run){e.preventDefault();turn(...d)}else if(e.code=='Space'&&e.target==document.body&&run){e.preventDefault();toggle()}});
+let s0;$('snakeCanvas').ontouchstart=e=>s0=e.touches[0];
+$('snakeCanvas').ontouchend=e=>{const t=e.changedTouches[0],a=t.clientX-s0.clientX,b=t.clientY-s0.clientY;if(Math.max(Math.abs(a),Math.abs(b))>20)Math.abs(a)>Math.abs(b)?turn(Math.sign(a),0):turn(0,Math.sign(b))};
+reset();
+</script>
+
+<script>
+const L=document.querySelector('.links');for(const c of['l','r'])L.insertAdjacentHTML('beforeend','<i class="giant '+c+'">'+'<svg viewBox="-95 0 240 145" aria-hidden="true"><ellipse cx="18" cy="74" rx="45" ry="58" fill="#050505" stroke="#ccc" stroke-width="3"/><g fill="url(#bn)" stroke="#111"><path d="M63 74L35 77L61 91Z"/><path d="M60 96L38 89L53 111Z"/><path d="M50 115L32 98L39 126Z"/><path d="M35 128L22 95L22 132Z"/><path d="M18 132L15 103L5 130Z"/><path d="M1 128L6 100L-11 119Z"/><path d="M-14 115L5 87L-22 101Z"/><path d="M-24 96L-4 82L-27 79Z"/><path d="M-27 74L-5 70L-25 57Z"/><path d="M-24 52L3 63L-17 37Z"/><path d="M-14 33L4 50L-3 22Z"/><path d="M1 20L12 45L14 16Z"/><path d="M18 16L20 53L31 18Z"/><path d="M35 20L30 48L47 29Z"/><path d="M50 33L36 56L58 47Z"/><path d="M60 52L34 68L63 69Z"/></g><g fill="url(#bn)" stroke="#000" stroke-width="1.5"><path d="M-87.1 110.6Q-35.3 87.6 20.4 78.7Q26.7 67.6 15.6 61.3Q-36.7 82.4 -92.9 89.4Z"/><circle cx="-90" cy="100" r="8.8"/><path d="M-86.7 136.4Q-35.2 109.1 20.9 93.5Q25.5 83.1 15.1 78.5Q-36.8 104.9 -93.3 119.6Z"/><circle cx="-90" cy="128" r="7.2"/><path d="M24.6 66.6Q37.1 47.1 55.5 33.5Q55.5 26.5 48.5 26.5Q34.9 44.9 15.4 57.4Z"/><circle cx="20" cy="62" r="5.2"/><path d="M54.2 35.1Q66.5 25.3 81.6 21.7Q83.7 16.4 78.4 14.3Q65.5 22.7 49.8 24.9Z"/><circle cx="52" cy="30" r="4.4"/><path d="M78.6 22.3Q91.6 23.1 103.1 28.8Q106.8 26.9 104.9 23.2Q92.4 20.9 81.4 13.7Z"/><circle cx="80" cy="18" r="3.6"/><path class="nail" d="M103 30Q125 33 113 44Q113 29 105 22Z"/><path d="M27.4 74.6Q43.8 58.9 64.6 50.3Q66.3 43.4 59.4 41.7Q42.2 56.1 20.6 63.4Z"/><circle cx="24" cy="69" r="5.2"/><path d="M63.2 51.4Q78.3 43.8 94.9 42.9Q97.9 38.1 93.1 35.1Q77.7 41.2 60.8 40.6Z"/><circle cx="62" cy="46" r="4.4"/><path d="M91.9 43.0Q105.5 46.5 116.6 54.6Q120.6 53.4 119.4 49.4Q106.5 44.5 96.1 35.0Z"/><circle cx="94" cy="39" r="3.6"/><path class="nail" d="M116 56Q137 62 124 71Q126 56 120 48Z"/><path d="M25.7 82.3Q43.4 72.6 63.3 70.8Q66.8 64.7 60.7 61.2Q42.6 69.4 22.3 69.7Z"/><circle cx="24" cy="76" r="5.2"/><path d="M62.3 71.5Q79.1 66.4 96.2 68.0Q100.0 63.8 95.8 60.0Q78.9 63.6 61.7 60.5Z"/><circle cx="62" cy="66" r="4.4"/><path d="M93.2 67.5Q105.3 72.9 114.1 82.3Q118.3 81.9 117.9 77.7Q106.7 71.1 98.8 60.5Z"/><circle cx="96" cy="64" r="3.6"/><path class="nail" d="M114 83Q133 94 118 100Q123 86 118 77Z"/><path d="M21.2 88.4Q37.8 85.6 53.4 91.0Q59.0 86.6 54.6 81.0Q38.2 82.4 22.8 75.6Z"/><circle cx="22" cy="82" r="5.2"/><path d="M53.5 91.5Q68.9 88.9 83.6 93.0Q88.0 89.4 84.4 85.0Q69.1 86.1 54.5 80.5Z"/><circle cx="54" cy="86" r="4.4"/><path d="M80.7 92.1Q91.2 98.3 97.8 108.1Q102.1 108.2 102.2 103.9Q92.8 96.7 87.3 85.9Z"/><circle cx="84" cy="89" r="3.6"/><path class="nail" d="M97 109Q115 122 99 126Q106 113 103 103Z"/><path d="M11.1 90.3Q21.8 95.1 26.2 105.3Q33.3 105.8 33.8 98.7Q24.2 92.9 20.9 81.7Z"/><circle cx="16" cy="86" r="5.2"/><path d="M27.0 106.6Q39.3 109.7 47.8 118.4Q53.4 117.2 52.2 111.6Q40.7 107.3 33.0 97.4Z"/><circle cx="30" cy="102" r="4.4"/><path d="M50.7 119.5Q60.2 114.6 70.4 115.0Q73.0 111.6 69.6 109.0Q59.8 112.4 49.3 110.5Z"/><circle cx="50" cy="115" r="3.6"/><path class="nail" d="M71 116Q92 109 86 124Q79 111 69 108Z"/></g><path transform="translate(-30 30) scale(1.1)" d="M0 8C-14-2-10-16 0-8 10-16 14-2 0 8Z" fill="#0a0a0a" stroke="#ddd" stroke-width="1.2"/><path transform="translate(62 14) scale(0.8)" d="M0 8C-14-2-10-16 0-8 10-16 14-2 0 8Z" fill="#0a0a0a" stroke="#ddd" stroke-width="1.2"/><path transform="translate(130 88) scale(1)" d="M0 8C-14-2-10-16 0-8 10-16 14-2 0 8Z" fill="#0a0a0a" stroke="#ddd" stroke-width="1.2"/><path transform="translate(46 134) scale(1.3)" d="M0 8C-14-2-10-16 0-8 10-16 14-2 0 8Z" fill="#0a0a0a" stroke="#ddd" stroke-width="1.2"/><path transform="translate(-44 62) scale(0.7)" d="M0 8C-14-2-10-16 0-8 10-16 14-2 0 8Z" fill="#0a0a0a" stroke="#ddd" stroke-width="1.2"/></svg>'+'</i>');
+L.querySelectorAll('.link-card').forEach(e=>e.insertAdjacentHTML('beforeend','<i class="crack"></i>'));
+</script>
+<canvas id="lidah" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9"></canvas>
+<script>
+(()=>{const c=document.getElementById('lidah'),g=c.getContext('2d'),hands=[...document.querySelectorAll('.giant')];
+let tx=innerWidth/2,ty=innerHeight/2,W,H;const tips=hands.map(()=>({x:tx,y:ty}));
+function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0)}
+addEventListener('resize',size);size();
+const aim=p=>{tx=p.clientX;ty=p.clientY};
+['pointermove','pointerdown'].forEach(n=>addEventListener(n,aim,{passive:true}));
+['touchstart','touchmove'].forEach(n=>addEventListener(n,e=>aim(e.touches[0]),{passive:true}));
+function draw(t){g.clearRect(0,0,W,H);
+hands.forEach((h,i)=>{const r=h.getBoundingClientRect();if(r.bottom<0||r.top>H)return;
+const sx=r.left+r.width*(i?.53:.47),sy=r.top+r.height*.52,p=tips[i];
+p.x+=(tx-p.x)*(.09+i*.03);p.y+=(ty-p.y)*(.09+i*.03);
+const dx=p.x-sx,dy=p.y-sy,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,N=28,A=[],B=[],M=[];
+for(let k=0;k<=N;k++){const u=k/N,wave=Math.sin(u*9-t/160+i*3)*16*Math.sin(u*Math.PI),x=sx+dx*u+nx*wave,y=sy+dy*u+ny*wave,w=15*(1-u)+4*Math.sin(u*Math.PI)+2;
+M.push([x,y]);A.push([x+nx*w,y+ny*w]);B.unshift([x-nx*w,y-ny*w])}
+g.fillStyle='#0a0a0a';g.strokeStyle='#ddd';g.lineWidth=2;g.beginPath();g.ellipse(sx,sy,24,17,Math.atan2(dy,dx)+Math.PI/2,0,7);g.fill();g.stroke();
+const f=g.createLinearGradient(sx,sy,p.x,p.y);f.addColorStop(0,'#333');f.addColorStop(1,'#cfcfcf');
+g.fillStyle=f;g.strokeStyle='#000';g.beginPath();[...A,...B].forEach((q,k)=>k?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fill();g.stroke();
+g.strokeStyle='#222';g.beginPath();M.slice(0,-3).forEach((q,k)=>k?g.lineTo(...q):g.moveTo(...q));g.stroke()});
+requestAnimationFrame(draw)}
+requestAnimationFrame(draw)})();
+</script>
+<a class="wafab" href="https://wa.me/6289531403110" target="_blank" rel="noopener" aria-label="Kontak admin lewat WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<script>
+const tb=document.querySelectorAll('.tabs button');
+tb.forEach(b=>b.onclick=()=>{tb.forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.shop article').forEach(a=>a.hidden=b.dataset.f!=='SEMUA'&&a.dataset.t!==b.dataset.f)});
+tb[0].classList.add('on');
+</script>
+</body>
+
+</html>
